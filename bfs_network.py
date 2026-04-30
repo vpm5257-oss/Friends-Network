@@ -42,4 +42,49 @@ def bfs(graph, start):
 
 #-----Add/Remove Connections-------
 
+
 #-----Update Graph-----------------
+from collections import deque
+import sys
+
+# Friend network
+friends = {
+    "Vlanda": ["Vlanda", "Truly", "Kim"],
+    "Kim": ["Truc", "Han"],
+    "Truly": ["Kim", "Truc"],
+    "Annie": ["Kim", "Quy"],
+    "Quy": ["Annie", "Kim"],
+    "lam": ["Vlanda"]
+}
+
+def find():
+    name = input("Enter friend name: ")
+    if name in friends:
+        # BFS to find all friends
+        visited = set()
+        q = deque([name])
+        result = []
+        while q:
+            node = q.popleft()
+            if node not in visited:
+                visited.add(node)
+                if node != name:
+                    result.append(node)
+                for f in friends.get(node, []):
+                    if f not in visited:
+                        q.append(f)
+        print(f"\nFriends of {name}: {', '.join(friends[name])}")
+        print(f"All network connections: {', '.join(result)}")
+    else:
+        print(f"\n{name} not found!")
+        print(f"Available names: {', '.join(friends.keys())}")
+
+# Run in terminal
+print("=== FRIEND NETWORK FINDER ===\n")
+while True:
+    find()
+    print("\n" + "-"*30)
+    again = input("Search again? (y/n): ").lower()
+    if again != 'y':
+        print("Goodbye!")
+        break 
