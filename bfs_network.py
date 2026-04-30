@@ -51,7 +51,7 @@ import sys
 friends = {
     "Vlanda": ["Vlanda", "Truly", "Kim"],
     "Kim": ["Truc", "Han"],
-    "Truly": ["Kim", "Truc"],
+    "Truc": ["Kim", "Han"],
     "Annie": ["Kim", "Quy"],
     "Quy": ["Annie", "Kim"],
     "lam": ["Vlanda"]
