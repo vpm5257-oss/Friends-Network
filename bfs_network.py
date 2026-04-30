@@ -55,20 +55,6 @@ def build_weighted_graph(database):
 
     return graph
 
-def build_bfs_graph(database):
-    graph = {}
-
-    for user in database:
-        graph[user.username] = []
-        for friend in user.friends:
-            if friend in user_map:
-                graph[user.username].append(friend)
-
-    return graph
-
-weighted_graph = build_weighted_graph(database)
-bfs_graph = build_bfs_graph(database)
-
 def bfs(start, target, graph):
     visited = set()
     queue = deque([[start]])
